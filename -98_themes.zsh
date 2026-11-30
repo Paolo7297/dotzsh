@@ -1,7 +1,7 @@
-# Prompt theme: ZSH_THEME=fancy (customized p10k classic) | minimal (p10k pure)
+# Prompt theme: THEME=fancy (customized p10k classic) | minimal (p10k pure)
 _p10k_config=$ZDOTDIR/.plugins/romkatv/powerlevel10k/config
 
-case ${ZSH_THEME:-fancy} in
+case ${THEME:-fancy} in
 minimal)
   source $_p10k_config/p10k-pure.zsh
 

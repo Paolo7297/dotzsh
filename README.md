@@ -4,13 +4,13 @@
 
 ```zsh
 git clone --recurse-submodules https://github.com/Paolo7297/zsh-config.git ~/.zsh.d
-echo "ZSH_THEME=fancy" > ~/.zshenv
+echo "THEME=fancy" > ~/.zshenv
 echo "ZDOTDIR=~/.zsh.d" >> ~/.zshenv
 ```
 
 ## Prompt
 
-`ZSH_THEME` picks the Powerlevel10k config (set it in `~/.zshenv`, default `fancy`):
+`THEME` picks the Powerlevel10k config (set it in `~/.zshenv`, default `fancy`):
 
 | value     | base prompt. |
 | --------- | ------------ |

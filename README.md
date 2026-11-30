@@ -3,7 +3,7 @@
 ## Install
 
 ```zsh
-git clone --recurse-submodules https://github.com/Paolo7297/zsh-config.git ~/.zsh.d
+git clone --recurse-submodules https://github.com/Paolo7297/dotzsh.git ~/.zsh.d
 echo "THEME=fancy" > ~/.zshenv
 echo "ZDOTDIR=~/.zsh.d" >> ~/.zshenv
 ```

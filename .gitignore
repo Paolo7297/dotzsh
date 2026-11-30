@@ -6,6 +6,5 @@
 .zsh_history
 .zsh_sessions
 
--80_prelocals.zsh
-50_tokens.zsh
-80_locals.zsh
+8?_*.zsh
+-8?_*.zsh

@@ -6,8 +6,20 @@ elif [[ -d "$HOME/Library/Application Support/JetBrains/Toolbox/scripts/" ]]; th
 fi
 
 # Bitwarden SSH agent
-if [[ -e "$HOME/.bitwarden-ssh-agent.sock" ]]; then
+if [[ -S "$HOME/.bitwarden-ssh-agent.sock" ]]; then
   export SSH_AUTH_SOCK="$HOME/.bitwarden-ssh-agent.sock"
+fi
+
+# Docker socket for non-root users
+if [[ -S "$HOME/.docker/run/docker.sock" ]]; then
+  export DOCKER_HOST="unix://$HOME/.docker/run/docker.sock"
+fi
+
+# Brew Shell integration
+if (( $+commands[brew] )); then
+  eval "$(brew shellenv zsh)"
+  export HOMEBREW_NO_ANALYTICS=1
+  export HOMEBREW_NO_ENV_HINTS=1
 fi
 
 # UV Tools
@@ -15,29 +27,21 @@ if [[ -e "$HOME/.local/bin" ]]; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
-# nvm costs ~400ms, so load it right after the first prompt instead of before it
+# NVM initialization
+export NVM_DIR="$HOME/.nvm"
 if [[ -e "/usr/share/nvm/init-nvm.sh" ]]; then
   zsh-defer source /usr/share/nvm/init-nvm.sh
-else
-  export NVM_DIR="$HOME/.nvm"
-  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && zsh-defer source "/opt/homebrew/opt/nvm/nvm.sh"
-  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && zsh-defer source "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+elif [[ -n "$HOMEBREW_PREFIX" ]]; then
+  [[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ]] && zsh-defer source "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
+  [[ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ]] && zsh-defer source "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"
 fi
 
+# Android SDK
 if [[ -e "$HOME/Android/Sdk/" ]]; then
   export ANDROID_HOME="$HOME/Android/Sdk/"
 fi
 
-if [[ -e "$HOME/.antigravity/antigravity/bin/" ]]; then
-  export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
-fi
-
-if [[ -e "/opt/homebrew/bin/brew" ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-  export HOMEBREW_NO_ANALYTICS=1
-  export HOMEBREW_NO_ENV_HINTS=1
-fi
-
+# Bun
 if [[ -e "$HOME/.bun" ]]; then
   export BUN_INSTALL="$HOME/.bun"
   export PATH="$BUN_INSTALL/bin:$PATH"
@@ -46,9 +50,5 @@ fi
 # VCPkg
 if [[ -d "$HOME/.vcpkg" ]]; then
   export VCPKG_ROOT="$HOME/.vcpkg"
-  export PATH=$VCPKG_ROOT:$PATH
-fi
-
-if [[ -S "$HOME/.docker/run/docker.sock" ]]; then
-  export DOCKER_HOST=unix://$HOME/.docker/run/docker.sock
+  export PATH="$VCPKG_ROOT:$PATH"
 fi

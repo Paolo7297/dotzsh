@@ -2,7 +2,7 @@ typeset -U path fpath
 
 zstyle ':plugin:ez-compinit' 'use-cache' 'yes'
 
-if [ -e /Applications/Docker.app/Contents/Resources/etc/docker.zsh-completion ]; then
+if [ -e /Applications/Docker.app ]; then
   fpath=(/Applications/Docker.app/Contents/Resources/etc $fpath)
 fi
 

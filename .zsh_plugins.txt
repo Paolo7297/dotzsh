@@ -21,7 +21,6 @@ ohmyzsh/ohmyzsh path:plugins/colored-man-pages kind:defer
 romkatv/powerlevel10k
 Aloxaf/fzf-tab
 
-wfxr/forgit kind:defer
 hlissner/zsh-autopair kind:defer
 
 zsh-users/zsh-autosuggestions

@@ -4,6 +4,25 @@ A modular zsh setup using [antidote](https://github.com/mattmc3/antidote) for pl
 
 ## Install
 
+### Automatic
+
+```zsh
+zsh -c "$(curl -fsSL https://raw.githubusercontent.com/Paolo7297/dotzsh/master/setup/install.sh)"
+```
+
+[setup/install.sh](setup/install.sh):
+
+- on macOS installs Homebrew (on Intel from the last installer commit that supports it)
+- backs up `~/.zsh.d` and `~/.zshenv` into `~/zsh-backup-<date>.zip`
+- clones this repo into `~/.zsh.d`
+- adds `ZDOTDIR` and `THEME` to `~/.zshenv` if missing
+- links [setup/ghostty/config](setup/ghostty/config) into `~/.config/ghostty/config` (an existing file is moved to `config.bak`)
+- on macOS installs [setup/Brewfile](setup/Brewfile) with `brew bundle`
+
+### Manual
+
+Only the zsh configuration and prompt:
+
 ```zsh
 git clone --recurse-submodules https://github.com/Paolo7297/dotzsh.git ~/.zsh.d
 echo "THEME=fancy" > ~/.zshenv

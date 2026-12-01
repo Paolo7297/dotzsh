@@ -6,7 +6,7 @@ alias l=ll
 # eza
 if (( $+commands[eza] )); then
   alias exa=eza
-  alias ls='eza --git --group-directories-first --icons'
+  alias ls='eza --git --group-directories-first --icons=auto -h'
   alias tree='eza --tree'
   alias ltr=tree
 fi
